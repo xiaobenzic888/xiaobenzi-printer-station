@@ -276,6 +276,8 @@
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 7px;
+                flex-wrap: wrap;
+                gap: 4px;
             }
 
             .notice-banner .notice-title {
@@ -285,6 +287,10 @@
             .notice-banner .notice-date {
                 font-size: 0.65rem;
                 color: #999;
+            }
+
+            .notice-banner .notice-countdown {
+                font-size: 0.72rem;
             }
 
             .notice-banner .notice-content {
@@ -311,7 +317,7 @@
 
             .price-tier-table {
                 font-size: 0.68rem;
-                min-width: 360px;
+                min-width: 430px;
             }
 
             .price-tier-table th {
@@ -791,6 +797,11 @@
             border-bottom: 1px solid #f0f0f0;
         }
 
+        /* 黑白组 / 彩色组 之间的灰色分隔实线 */
+        .price-tier-table .group-start {
+            border-left: 1px solid #d5d9de;
+        }
+
         .price-tier-table tr:last-child td {
             border-bottom: none;
         }
@@ -857,6 +868,30 @@
         .notice-banner .notice-date {
             font-size: 0.75rem;
             color: #999;
+        }
+
+        /* 公告右侧：日期 + 倒计时标签 */
+        .notice-banner .notice-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .notice-banner .notice-countdown {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e65100;
+            white-space: nowrap;
+        }
+
+        .notice-banner .notice-countdown.urgent {
+            color: #e65100;
+        }
+
+        .notice-banner .notice-countdown.done {
+            color: #888;
         }
 
         .notice-banner .notice-content {
@@ -1066,7 +1101,7 @@
             <div class="header">
                 <h1>📄 <span style="color: #FFD700; text-shadow: 0 2px 4px rgba(255, 165, 0, 0.3);">小本子</span>打印站 🖨
                 </h1>
-                <div class="version-tag">v1.8.1 2026/10/25 更新</div>
+                <div class="version-tag">v1.9.0 2026/12/26 更新</div>
             </div>
 
             <!-- 打印机状态 -->
@@ -1077,6 +1112,26 @@
             </div>
 
             <div class="content">
+                <!-- 公告栏：价格调整 -->
+                <div class="notice-banner">
+                    <div class="notice-title-row">
+                        <div class="notice-title">📢 价格调整公告<span class="notice-countdown" id="priceCountdown">倒计时：-- 天</span></div>
+                        <div class="notice-meta">
+                            <span class="notice-date">2026.12.26</span>
+                        </div>
+                    </div>
+                    <div class="notice-content">
+                        <div class="notice-item">🕐 <span>新价格自 <strong>2027 年 1 月 1 日</strong> 起执行，此前仍按原价格结算。</span>
+                        </div>
+                        <div class="notice-item">📉 <span>由于已经找到了优质且便宜的墨水供应商，新年起彩色打印价格适当下调。</span></div>
+                        <div class="notice-item">🎁 <span>新增「26 页及以上」优惠档，黑白单面最低 0.25 元/页。</span></div>
+                        <div class="notice-item">🔁 <span>黑白双面价格略有变化，请以新价格为准。</span></div>
+                        <div class="notice-item">🖼 <span>全彩文档／高墨量图片由 1.4 元/页 调整为 1.2 元/页。</span></div>
+                        <div class="notice-item">📄 <span>可选【普通纸、护眼纸】，特殊缺纸情况下将不支持选择。</span></div>
+                    </div>
+                    <div class="notice-footer">详细价格见下方价格表 · 感谢大家的理解与支持</div>
+                </div>
+
                 <div style="text-align: center; margin-bottom: 0px; color: rgb(72, 160, 203);">
                     由于小本子想要实现宿舍打印自由，故宿舍内安放有一台家用喷墨打印机，<br>同时可以适当提供便利的代打印服务。<br>
                 </div>
@@ -1105,7 +1160,8 @@
                                     <th>单次打印总页数</th>
                                     <th>黑白单面</th>
                                     <th>黑白双面</th>
-                                    <th>彩色文字</th>
+                                    <th class="group-start">彩色文字单面</th>
+                                    <th>彩色文字双面</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1114,16 +1170,18 @@
                                         <div class="tier-pages">1-3页</div>
                                     </td>
                                     <td><span class="price-value">0.60元/页</span></td>
-                                    <td><span class="price-value">0.40元/页</span></td>
-                                    <td><span class="price-value">1.00元/页</span></td>
+                                    <td><span class="price-value">0.50元/页</span></td>
+                                    <td class="group-start"><span class="price-value">0.80元/页</span></td>
+                                    <td><span class="price-value">0.70元/页</span></td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="tier-pages">4-8页</div>
                                     </td>
                                     <td><span class="price-value">0.50元/页</span></td>
-                                    <td><span class="price-value">0.35元/页</span></td>
-                                    <td><span class="price-value">0.80元/页</span></td>
+                                    <td><span class="price-value">0.40元/页</span></td>
+                                    <td class="group-start"><span class="price-value">0.65元/页</span></td>
+                                    <td><span class="price-value">0.55元/页</span></td>
                                 </tr>
                                 <tr>
                                     <td>
@@ -1131,32 +1189,47 @@
                                     </td>
                                     <td><span class="price-value">0.40元/页</span></td>
                                     <td><span class="price-value">0.30元/页</span></td>
-                                    <td><span class="price-value">0.70元/页</span></td>
+                                    <td class="group-start"><span class="price-value">0.55元/页</span></td>
+                                    <td><span class="price-value">0.45元/页</span></td>
                                 </tr>
-                                <tr class="tier-highlight">
+                                <tr>
                                     <td>
-                                        <div class="tier-pages">16页及以上</div>
+                                        <div class="tier-pages">16-25页</div>
                                     </td>
                                     <td><span class="price-value">0.30元/页</span></td>
                                     <td><span class="price-value">0.25元/页</span></td>
-                                    <td><span class="price-value">0.60元/页</span></td>
+                                    <td class="group-start"><span class="price-value">0.45元/页</span></td>
+                                    <td><span class="price-value">0.40元/页</span></td>
+                                </tr>
+                                <tr class="tier-highlight">
+                                    <td>
+                                        <div class="tier-pages">26页及以上</div>
+                                    </td>
+                                    <td><span class="price-value">0.25元/页</span></td>
+                                    <td><span class="price-value">0.20元/页</span></td>
+                                    <td class="group-start"><span class="price-value">0.40元/页</span></td>
+                                    <td><span class="price-value">0.35元/页</span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top: -8px; margin-bottom: 15px;">
+                <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top: -8px; margin-bottom: 6px;">
                     💡 计价规则：按单次总页数对应档位，全部页数按对应档位单价统一计算。（如8张黑白单面：8×0.5=4元）
+                </p>
+
+                <p style="font-size: 0.8rem; color: #e65100; text-align: center; margin-top: 0; margin-bottom: 15px; font-weight: 600;">
+                    🕐 以上为新价格，自 2027 年 1 月 1 日起执行；此前按原价格结算
                 </p>
 
                 <p style="font-size: 0.85rem; color: #666; background: #f0f7ff; padding: 10px; border-radius: 8px;">
                     📌
                     <strong>说明：</strong>以上价格仅适用于纯文字、简单图表（图片占比 &lt; 20%）。普通黑白扫描件（如病历图片打印等）统一按 0.6元/单页
-                    计算；全彩文档、大面积彩色图片、海报、照片印刷等高墨量文档统一按 1.4元/页 计算，不参与阶梯降价。对于家用打印机性价比不高的情况：建议选择<span
+                    计算；全彩文档、大面积彩色图片、海报、照片印刷等高墨量文档统一按 1.2元/页 计算，不参与阶梯降价。对于家用打印机性价比不高的情况：建议选择<span
                         class="cloud-print-link" onclick="showQRCode('小猴云印')">小猴云印</span>、<span class="cloud-print-link"
                         onclick="showQRCode('刺猬云印')">刺猬云印</span>等在线打印方式。<br>
-                    ⚠️ <strong>注意：</strong>"黑漆漆"的高墨量超大图片文档不适用此价格，请单独私聊咨询。
+                    ⚠️ <strong>注意：</strong>"黑漆漆"的高墨量超大图片文档不适用此价格，请单独私聊咨询。喷墨打印机打印出来的东西遇明显的水会糊，不能湿手触摸，请做好防水。
                 </p>
 
                 <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
@@ -1173,7 +1246,8 @@
                             <option value="bw_single">黑白单面 <span style="color:#999;font-size:0.8em;">(点击可切换)</span>
                             </option>
                             <option value="bw_double">黑白双面</option>
-                            <option value="color_text">彩色文字（纯文字/少量线条图）</option>
+                            <option value="color_text">彩色文字单面（纯文字/少量线条图）</option>
+                            <option value="color_text_double">彩色文字双面（纯文字/少量线条图）</option>
                             <option value="color_full">全彩文档/高墨量图片</option>
                         </select>
                     </div>
@@ -1271,6 +1345,44 @@
 
             updatePrinterStatus();
 
+            // ========== 调价倒计时（北京时间 2027-01-01 00:00 执行） ==========
+            (function initPriceCountdown() {
+                var el = document.getElementById('priceCountdown');
+                if (!el) return;
+
+                // 用绝对时间戳，避免受访问者设备时区影响
+                var TARGET = Date.parse('2027-01-01T00:00:00+08:00');
+                var DAY = 24 * 60 * 60 * 1000;
+
+                function pad(n) {
+                    return n < 10 ? '0' + n : '' + n;
+                }
+
+                function render() {
+                    var remain = TARGET - Date.now();
+
+                    if (remain <= 0) {
+                        el.textContent = '已实行';
+                        el.className = 'notice-countdown done';
+                        return;
+                    }
+
+                    if (remain >= DAY) {
+                        el.textContent = '倒计时：' + Math.ceil(remain / DAY) + ' 天';
+                        el.className = 'notice-countdown';
+                    } else {
+                        var totalMinutes = Math.floor(remain / 60000);
+                        var h = Math.floor(totalMinutes / 60);
+                        var m = totalMinutes % 60;
+                        el.textContent = '倒计时：' + pad(h) + ':' + pad(m);
+                        el.className = 'notice-countdown urgent';
+                    }
+                }
+
+                render();
+                setInterval(render, 1000);
+            })();
+
             // ========== 计算剩余天数 ==========
             function calculateRemainingDays() {
                 var targetDate = new Date('2026-08-17');
@@ -1299,7 +1411,8 @@
             var PRINT_TYPE_LABELS = {
                 bw_single: '黑白单面',
                 bw_double: '黑白双面',
-                color_text: '彩色文字（纯文字/少量线条图）',
+                color_text: '彩色文字单面（纯文字/少量线条图）',
+                color_text_double: '彩色文字双面（纯文字/少量线条图）',
                 color_full: '全彩文档/高墨量图片'
             };
 
@@ -1318,9 +1431,9 @@
                 var tierColor = '';
 
                 if (printType === 'color_full') {
-                    pricePerPage = 1.4;
+                    pricePerPage = 1.2;
                     tierName = '全彩文档';
-                    tierInfo = '全彩文档统一按1.4元/页计算，不参与阶梯降价';
+                    tierInfo = '全彩文档统一按1.2元/页计算，不参与阶梯降价';
                     tierColor = '#e65100';
                 } else {
                     if (pageCount >= 1 && pageCount <= 3) {
@@ -1328,29 +1441,41 @@
                         tierInfo = '1-3页';
                         tierColor = '#FF9800';
                         if (printType === 'bw_single') pricePerPage = 0.60;
-                        else if (printType === 'bw_double') pricePerPage = 0.40;
-                        else if (printType === 'color_text') pricePerPage = 1.00;
+                        else if (printType === 'bw_double') pricePerPage = 0.50;
+                        else if (printType === 'color_text') pricePerPage = 0.80;
+                        else if (printType === 'color_text_double') pricePerPage = 0.70;
                     } else if (pageCount >= 4 && pageCount <= 8) {
                         tierName = '4-8页';
                         tierInfo = '4-8页';
                         tierColor = '#FFB74D';
                         if (printType === 'bw_single') pricePerPage = 0.50;
-                        else if (printType === 'bw_double') pricePerPage = 0.35;
-                        else if (printType === 'color_text') pricePerPage = 0.80;
+                        else if (printType === 'bw_double') pricePerPage = 0.40;
+                        else if (printType === 'color_text') pricePerPage = 0.65;
+                        else if (printType === 'color_text_double') pricePerPage = 0.55;
                     } else if (pageCount >= 9 && pageCount <= 15) {
                         tierName = '9-15页';
                         tierInfo = '9-15页';
                         tierColor = '#4CAF50';
                         if (printType === 'bw_single') pricePerPage = 0.40;
                         else if (printType === 'bw_double') pricePerPage = 0.30;
-                        else if (printType === 'color_text') pricePerPage = 0.70;
-                    } else {
-                        tierName = '16页及以上';
-                        tierInfo = '16页及以上';
-                        tierColor = '#4A90E2';
+                        else if (printType === 'color_text') pricePerPage = 0.55;
+                        else if (printType === 'color_text_double') pricePerPage = 0.45;
+                    } else if (pageCount >= 16 && pageCount <= 25) {
+                        tierName = '16-25页';
+                        tierInfo = '16-25页';
+                        tierColor = '#2e7d32';
                         if (printType === 'bw_single') pricePerPage = 0.30;
                         else if (printType === 'bw_double') pricePerPage = 0.25;
-                        else if (printType === 'color_text') pricePerPage = 0.60;
+                        else if (printType === 'color_text') pricePerPage = 0.45;
+                        else if (printType === 'color_text_double') pricePerPage = 0.40;
+                    } else {
+                        tierName = '26页及以上';
+                        tierInfo = '26页及以上';
+                        tierColor = '#1b5e20';
+                        if (printType === 'bw_single') pricePerPage = 0.25;
+                        else if (printType === 'bw_double') pricePerPage = 0.20;
+                        else if (printType === 'color_text') pricePerPage = 0.40;
+                        else if (printType === 'color_text_double') pricePerPage = 0.35;
                     }
                 }
 
